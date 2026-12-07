@@ -1,0 +1,22 @@
+{
+  "name": "draconus-zx",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview --host",
+    "unpack": "node tools/tap.mjs Draconus.tap && node tools/unpack.mjs",
+    "rebuild": "npm run unpack && npm run bot && npm run transpile",
+    "bot": "node tools/bot.mjs 40000 1 && node tools/bot.mjs 40000 2 && node tools/bot.mjs 40000 3",
+    "transpile": "node tools/transpile.mjs",
+    "icons": "node tools/icons.mjs",
+    "screens": "node --experimental-strip-types tools/screens.ts",
+    "test": "node tests/diff.test.ts && node tests/diff.test.ts bot:20000:1 && node tests/diff.test.ts bot:20000:5 && node tests/beeper.test.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10"
+  }
+}
